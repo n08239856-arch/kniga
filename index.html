@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#41280f">
+<meta name="description" content="Хроника Святой Земли — интерактивное издание хроники с перелистыванием страниц.">
+<title>Хроника Святой Земли — Хроника</title>
+<script id="telegram-sdk" src="https://telegram.org/js/telegram-web-app.js" async></script>
+<script type="module" crossorigin src="./assets/index-Cw86PIMQ.js"></script>
+<link rel="stylesheet" crossorigin href="./assets/index-CRhg-QXf.css">
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6.5C9.4 4.5 5.9 4.1 2.5 5.4v13c3.4-1.3 6.9-.9 9.5 1.1 2.6-2 6.1-2.4 9.5-1.1v-13c-3.4-1.3-6.9-.9-9.5 1.1Zm0 0v13M6 8.8c1.1-.1 2.1.1 3 .5M15 9.3c.9-.4 1.9-.6 3-.5"/></symbol>
+<symbol id="icon-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m6-1v6H5V8h6"/></symbol>
+<symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="icon-collapse" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4m5 11h-5v5M4 15h5v5"/></symbol>
+<symbol id="icon-left" viewBox="0 0 24 24"><path d="M19 12H5m6 6-6-6 6-6"/></symbol>
+<symbol id="icon-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="icon-grid" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="5.5" height="5.5" rx=".5"/><rect x="14" y="4.5" width="5.5" height="5.5" rx=".5"/><rect x="4.5" y="14" width="5.5" height="5.5" rx=".5"/><rect x="14" y="14" width="5.5" height="5.5" rx=".5"/></symbol>
+<symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="icon-sigil" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="40"/><circle cx="60" cy="60" r="45" stroke-dasharray="1 4"/>
+<path d="M60 7v28m0 50v28M7 60h28m50 0h28M60 19l41 41-41 41-41-41zM60 31l23 55H37zM60 89 37 34h46z"/>
+<circle cx="60" cy="60" r="8"/><circle cx="60" cy="60" r="2" fill="currentColor" stroke="none"/>
+<path d="M60 4l3 3-3 3-3-3zM60 110l3 3-3 3-3-3zM4 60l3-3 3 3-3 3zM110 60l3-3 3 3-3 3z" fill="currentColor" stroke="none"/>
+</symbol>
+</svg>
+
+<div class="reader">
+<header class="topbar">
+<div class="wordmark">
+<span class="wordmark-icon"><svg><use href="#icon-book"/></svg></span>
+<div>
+<span class="wordmark-desktop">Хроника</span>
+<span class="wordmark-mobile">Хроника Святой Земли</span>
+<span class="wordmark-note">Цифровое издание</span>
+</div>
+</div>
+<div class="top-actions">
+<a class="pdf-link" href="./book.pdf" target="_blank" rel="noopener" aria-label="Открыть оригинал PDF в новой вкладке">
+<span class="pdf-long">Оригинал PDF</span><span class="pdf-short">PDF</span><svg><use href="#icon-external"/></svg>
+</a>
+<button class="icon-button fullscreen" id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" aria-pressed="false" hidden>
+<svg><use href="#icon-expand"/></svg>
+</button>
+</div>
+</header>
+
+<main class="reading-room" aria-labelledby="book-title">
+<aside class="editorial">
+<div class="eyebrow"><span></span> Интерактивная книга</div>
+<h1 id="book-title">Хроника <em>Святой Земли</em></h1>
+<p>Короткая история не таких уже и святых земель Высшего.</p>
+<div class="seal" aria-hidden="true"><svg><use href="#icon-sigil"/></svg></div>
+<div class="edition"><span></span> <span id="edition-count">Электронное издание</span></div>
+</aside>
+
+<section class="reading-panel" aria-label="Область чтения">
+<div class="book-space" id="book-space">
+<div class="volume" id="volume" data-state="loading">
+<div class="binding" aria-hidden="true"><svg><use href="#icon-sigil"/></svg></div>
+<div class="book-edge" aria-hidden="true"></div>
+<div id="flipbook" aria-label="Страницы «Алфавита Высшего»"></div>
+<div class="loading-sheet" id="loading-sheet">
+<svg aria-hidden="true"><use href="#icon-sigil"/></svg>
+<p id="load-status" role="status">Открываем книгу…</p>
+<a id="load-fallback" href="./book.pdf" hidden>Открыть оригинал PDF</a>
+</div>
+<noscript><a class="noscript-link" href="./book.pdf">Открыть книгу в PDF</a></noscript>
+</div>
+</div>
+
+<nav class="book-controls" aria-label="Навигация по книге">
+<button class="icon-button turn" id="previous" type="button" aria-label="Предыдущие страницы" title="Назад" disabled><svg><use href="#icon-left"/></svg></button>
+<div class="reading-progress">
+<div class="folio" aria-live="polite" aria-atomic="true"><span id="current-pages">—</span><span class="folio-divider">/</span><span id="page-total">—</span></div>
+<div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+</div>
+<button class="icon-button turn" id="next" type="button" aria-label="Следующие страницы" title="Вперёд" disabled><svg><use href="#icon-right"/></svg></button>
+<span class="controls-divider" aria-hidden="true"></span>
+<button class="icon-button page-picker" id="open-pages" type="button" aria-label="Выбрать страницу" aria-haspopup="dialog" title="Выбрать страницу" disabled><svg><use href="#icon-grid"/></svg></button>
+</nav>
+</section>
+</main>
+
+<footer class="reader-footer">
+<span class="footer-mark">Читальный зал</span>
+<span class="reader-hint"><kbd>←</kbd><kbd>→</kbd><span>Стрелки или перетаскивание уголка страницы</span></span>
+</footer>
+</div>
+
+<dialog id="pages-dialog" aria-labelledby="pages-title">
+<div class="dialog-top">
+<div><p class="eyebrow">Навигация</p><h2 id="pages-title">Страницы книги</h2></div>
+<form method="dialog"><button type="submit" class="icon-button" aria-label="Закрыть" title="Закрыть"><svg><use href="#icon-close"/></svg></button></form>
+</div>
+<div class="page-list" id="page-list"></div>
+</dialog>
+
+</body>
+</html>
